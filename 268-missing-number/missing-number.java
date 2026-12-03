@@ -1,18 +1,18 @@
 class Solution {
     public int missingNumber(int[] nums) {
         int n = nums.length;
-        int[] arr = new int[n+1];
-        for(int i=0;i<=n;i++){
-            arr[i]=i;
+        boolean[] arr = new boolean[n+1];
+        
+        for(int i=0;i<n;i++){
+            arr[nums[i]]=true;
+        }
+        for(int j=0;j<=n;j++){
+            if(arr[j]==false){
+                return j;
+            }
 
         }
-        Arrays.sort(nums);
-        for(int i=0;i<n;i++){
-            if(nums[i]!=arr[i]){
-                return arr[i];
-            }
-        }
-        return arr[n];
+        return 0;
         
         
     
